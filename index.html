@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lumière Rose — Maison de Parfum</title>
+<link rel="stylesheet" href="style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+<div id="cartOverlay" class="cart-overlay" onclick="closeCart()"></div>
+<div id="modalOverlay" class="modal-overlay" onclick="closeModal()"></div>
+
+<!-- CART PANEL -->
+<div id="cartPanel" class="cart-panel">
+  <div class="cart-header">
+    <span class="cart-title">Your Selection</span>
+    <button class="icon-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div id="cartItems" class="cart-items-list"></div>
+  <div class="cart-footer">
+    <div class="cart-row"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <button class="btn-gold full" onclick="closeCart();goPage('checkout')">Proceed to Checkout</button>
+    <button class="btn-ghost full" onclick="closeCart();goPage('shop')">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div id="productModal" class="product-modal">
+  <button class="modal-close" onclick="closeModal()">✕</button>
+  <div id="modalContent" class="modal-body"></div>
+</div>
+
+<!-- ORDER SUCCESS -->
+<div id="successOverlay" class="success-overlay">
+  <div class="success-box">
+    <div class="success-glyph">✿</div>
+    <h2>Order Confirmed</h2>
+    <p class="success-sub">Thank you for choosing Lumière Rose</p>
+    <div id="successItems" class="success-items"></div>
+    <p class="success-note">Your fragrances arrive exquisitely wrapped in 3–5 days.</p>
+    <button class="btn-gold" onclick="closeSuccess()">Back to Home</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav" class="main-nav">
+  <div class="nav-logo" onclick="goPage('landing')">Lumière <span>Rose</span></div>
+  <div class="nav-links">
+    <a class="nl" onclick="goPage('landing')" data-p="landing">Home</a>
+    <a class="nl" onclick="goPage('shop')" data-p="shop">Collection</a>
+    <a class="nl" onclick="goPage('about')" data-p="about">Story</a>
+    <a class="nl" onclick="goPage('contact')" data-p="contact">Contact</a>
+    <a class="nl" onclick="goPage('reviews')" data-p="reviews">Reviews</a>
+  </div>
+  <div class="nav-right">
+    <div class="search-container">
+      <input id="navSearch" class="nav-search" placeholder="Search fragrances…" oninput="liveSearch(this.value)" autocomplete="off"/>
+      <div id="searchDropdown" class="search-dropdown"></div>
+    </div>
+    <button class="icon-btn" onclick="goPage('wishlist')" title="Wishlist">♡<span id="wishBadge" class="badge">0</span></button>
+    <button class="icon-btn" onclick="openCart()" title="Cart">✦<span id="cartBadge" class="badge">0</span></button>
+    <button class="icon-btn" onclick="goPage('login')" title="Account">⊙</button>
+    <button class="ham" onclick="toggleMenu()" id="hamBtn">☰</button>
+  </div>
+</nav>
+<div id="mobileMenu" class="mobile-menu">
+  <a onclick="goPage('landing');toggleMenu()">Home</a>
+  <a onclick="goPage('shop');toggleMenu()">Collection</a>
+  <a onclick="goPage('about');toggleMenu()">Story</a>
+  <a onclick="goPage('contact');toggleMenu()">Contact</a>
+  <a onclick="goPage('reviews');toggleMenu()">Reviews</a>
+  <a onclick="goPage('login');toggleMenu()">Login / Register</a>
+  <a onclick="goPage('wishlist');toggleMenu()">Wishlist</a>
+</div>
+
+<!-- ══════════ PAGE: LANDING ══════════ -->
+<div id="page-landing" class="page active">
+
+  <section class="hero">
+    <div class="hero-glow g1"></div>
+    <div class="hero-glow g2"></div>
+    <div class="hero-glow g3"></div>
+    <div class="hero-content">
+      <p class="eyebrow">Maison de Parfum · Est. 2024</p>
+      <h1 class="hero-h1">Luxury in<br><em>Every Drop</em></h1>
+      <p class="hero-tag">"Where memory meets the art of scent — each bottle a chapter, each drop a world."</p>
+      <div class="hero-actions">
+        <button class="btn-gold" onclick="goPage('shop')">Shop Now</button>
+        <button class="btn-ghost" onclick="goPage('about')">Our Story</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv-bottle hv1">
+        <img src="https://assets.myntassets.com/h_1440,q_75,w_1080/v1/assets/images/2025/OCTOBER/28/Pn9OUqTN_a2c1ea8eea7e45068293e45079613b60.jpg" alt="Rose Eternelle" class="hv-img"/>
+        <div class="hv-glow"></div>
+      </div>
+      <div class="hv-bottle hv2">
+        <img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=400&q=80" alt="Oud Soir" class="hv-img"/>
+        <div class="hv-glow"></div>
+      </div>
+      <div class="hv-bottle hv3">
+        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=400&q=80" alt="Iris" class="hv-img"/>
+        <div class="hv-glow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee">
+    <div class="mtrack">
+      <span>Rose · Oud · Saffron · Iris · Vetiver · Sandalwood · Amber · Jasmine · Musk · Peony · Cedar · Bergamot ·&nbsp;</span>
+      <span>Rose · Oud · Saffron · Iris · Vetiver · Sandalwood · Amber · Jasmine · Musk · Peony · Cedar · Bergamot ·&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- Bestsellers -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">Curated for You</span>
+      <h2 class="sec-title">Best Sellers</h2>
+    </div>
+    <div class="grid4" id="bestsellerGrid"></div>
+    <div class="sec-cta"><button class="btn-ghost" onclick="goPage('shop')">View Full Collection →</button></div>
+  </section>
+
+  <!-- New Arrivals -->
+  <section class="sec sec-dark">
+    <div class="sec-head">
+      <span class="eyebrow">Just Landed</span>
+      <h2 class="sec-title">New Arrivals</h2>
+    </div>
+    <div class="grid4" id="newArrivalGrid"></div>
+  </section>
+
+  <!-- Featured Banner -->
+  <section class="feat-banner">
+    <div class="feat-inner">
+      <div class="feat-text">
+        <span class="eyebrow">Exclusive Series</span>
+        <h2 class="feat-h2">Arabian Oud<br>Collection</h2>
+        <p>Rare oud from the heart of Arabia, blended with rose, saffron and dark amber. A journey through ancient souks and golden dunes.</p>
+        <button class="btn-gold" onclick="goPage('shop')">Explore Collection</button>
+      </div>
+      <div class="feat-img-wrap">
+        <img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=600&q=80" alt="Arabian Oud" class="feat-img"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillars -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">The Lumière Promise</span>
+      <h2 class="sec-title">Why Choose Us</h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><div class="p-icon">✦</div><h3>Rare Ingredients</h3><p>Sourced from the finest gardens, distilleries and resin forests across the world.</p></div>
+      <div class="pillar"><div class="p-icon">◈</div><h3>Long Lasting</h3><p>Every fragrance is crafted for 12–24 hour longevity — from morning to midnight.</p></div>
+      <div class="pillar"><div class="p-icon">✿</div><h3>Artisan Crafted</h3><p>Small-batch blending by master perfumers with decades of olfactory expertise.</p></div>
+      <div class="pillar"><div class="p-icon">◇</div><h3>Cruelty Free</h3><p>No animal testing. Ever. Ethical, sustainable, and kind to our planet.</p></div>
+    </div>
+  </section>
+
+  <!-- ══════════ LANDING REVIEWS SECTION ══════════ -->
+  <section class="lr-section">
+    <div class="lr-inner">
+
+      <!-- Header -->
+      <div class="lr-header">
+        <span class="eyebrow">✦ From Our Patrons</span>
+        <h2 class="sec-title" style="margin-top:.5rem">Words of Scent</h2>
+        <p class="lr-subhead">Those who wear Lumière Rose, speak.</p>
+        <div class="lr-divider">
+          <div class="lr-div-line"></div>
+          <div class="lr-div-dot"></div>
+          <div class="lr-div-line rev"></div>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="lr-stats">
+        <div class="lr-stat">
+          <div class="lr-stat-num" id="lr-avg">—</div>
+          <div class="lr-stat-lbl">Avg Rating</div>
+        </div>
+        <div class="lr-stat-divider"></div>
+        <div class="lr-stat">
+          <div class="lr-stat-num" id="lr-total">—</div>
+          <div class="lr-stat-lbl">Reviews</div>
+        </div>
+        <div class="lr-stat-divider"></div>
+        <div class="lr-stat">
+          <div class="lr-stat-num" id="lr-fives">—</div>
+          <div class="lr-stat-lbl">5 Star Reviews</div>
+        </div>
+      </div>
+
+      <!-- Rating Breakdown -->
+      <div class="lr-breakdown">
+        <div class="lr-breakdown-title">Rating Breakdown</div>
+        <div id="lr-breakdown"></div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="lr-toolbar">
+        <span class="lr-count-lbl" id="lr-count">— reviews</span>
+        <a class="lr-write-btn" onclick="goPage('reviews')">✦ Write a Review</a>
+      </div>
+
+      <!-- Reviews Grid -->
+      <div class="lr-grid" id="lr-grid"></div>
+
+      <!-- CTA -->
+      <div class="lr-cta">
+        <p class="lr-cta-sub">Every bottle tells a story. What will yours say?</p>
+        <button class="btn-ghost" onclick="goPage('reviews')">View All Reviews →</button>
+      </div>
+
+    </div>
+  </section>
+  <!-- ══════════ END LANDING REVIEWS ══════════ -->
+
+  <div class="note-strip">
+    <p>Top Notes · Heart Notes · Base Notes · <span>The Art of Layering</span></p>
+  </div>
+
+</div><!-- /page-landing -->
+
+
+<!-- ══════════ PAGE: SHOP ══════════ -->
+<div id="page-shop" class="page">
+  <div class="page-header">
+    <h1>The Collection</h1>
+    <p>Each fragrance, a chapter. Each bottle, a portrait.</p>
+  </div>
+  <div class="shop-layout">
+    <aside class="sidebar">
+      <div class="sb-title">Filter</div>
+      <div class="sb-group">
+        <div class="sb-label">Category</div>
+        <label class="fcheck"><input type="checkbox" value="floral" onchange="applyFilters()"/> Floral</label>
+        <label class="fcheck"><input type="checkbox" value="oriental" onchange="applyFilters()"/> Oriental</label>
+        <label class="fcheck"><input type="checkbox" value="woody" onchange="applyFilters()"/> Woody</label>
+        <label class="fcheck"><input type="checkbox" value="fresh" onchange="applyFilters()"/> Fresh</label>
+        <label class="fcheck"><input type="checkbox" value="nocturnal" onchange="applyFilters()"/> Nocturnal</label>
+      </div>
+      <div class="sb-group">
+        <div class="sb-label">For</div>
+        <label class="fcheck"><input type="checkbox" value="women" onchange="applyFilters()"/> Women</label>
+        <label class="fcheck"><input type="checkbox" value="men" onchange="applyFilters()"/> Men</label>
+        <label class="fcheck"><input type="checkbox" value="unisex" onchange="applyFilters()"/> Unisex</label>
+      </div>
+      <div class="sb-group">
+        <div class="sb-label">Price: Up to ₹<span id="priceLabel">8000</span></div>
+        <input type="range" id="priceRange" min="1000" max="8000" value="8000" step="100" oninput="updatePriceLabel(this.value);applyFilters()" class="price-slider"/>
+      </div>
+      <div class="sb-group">
+        <div class="sb-label">Sort By</div>
+        <select class="fselect" id="sortSelect" onchange="applyFilters()">
+          <option value="default">Default</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="popular">Most Popular</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+      <button class="btn-ghost" style="width:100%;margin-top:.75rem;font-size:11px" onclick="clearFilters()">Clear All Filters</button>
+    </aside>
+    <div class="shop-main">
+      <div class="shop-top">
+        <div class="chips" id="chips">
+          <button class="chip active" onclick="setChip('all',this)">All</button>
+          <button class="chip" onclick="setChip('bestseller',this)">Bestsellers</button>
+          <button class="chip" onclick="setChip('new',this)">New</button>
+          <button class="chip" onclick="setChip('floral',this)">Floral</button>
+          <button class="chip" onclick="setChip('oriental',this)">Oriental</button>
+          <button class="chip" onclick="setChip('woody',this)">Woody</button>
+          <button class="chip" onclick="setChip('fresh',this)">Fresh</button>
+        </div>
+        <span class="res-count" id="resCount"></span>
+      </div>
+      <div class="grid4" id="shopGrid"></div>
+    </div>
+  </div>
+</div><!-- /page-shop -->
+
+
+<!-- ══════════ PAGE: ABOUT ══════════ -->
+<div id="page-about" class="page">
+  <div class="page-header">
+    <h1>Our Story</h1>
+    <p>Born of light, crafted with intention.</p>
+  </div>
+  <div class="about-split">
+    <div class="about-text">
+      <span class="eyebrow">The Beginning</span>
+      <h2 class="about-h2">A childhood in a rose garden</h2>
+      <p>Lumière Rose was born from a single memory — the scent of Damascus roses at dawn, dew still clinging to each petal, soft light filtering through morning mist.</p>
+      <p>Our founder spent childhood summers in the flower markets of the South, learning that a fragrance is not just a smell — it is a feeling, a place, a moment held in amber. That belief became a brand. Every bottle we create is a love letter to a place, a season, an emotion that deserves to be worn and shared.</p>
+    </div>
+    <div class="about-imgs">
+      <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=500&q=80" alt="Iris" class="about-img ai1"/>
+      <img src="https://www.frenchessence.com/cdn/shop/files/30ML-CHARM-2.jpg?v=1758783530" alt="Rose" class="about-img ai2"/>
+    </div>
+  </div>
+  <div class="mission-strip">
+    <blockquote>"We do not sell perfume. We bottle the moments between heartbeats."</blockquote>
+  </div>
+  <div class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">What Drives Us</span>
+      <h2 class="sec-title">Our Mission</h2>
+    </div>
+    <div class="mission-cards">
+      <div class="mc"><div class="mc-icon">✿</div><h3>Purity</h3><p>Finest natural ingredients, sourced with reverence from their origin.</p></div>
+      <div class="mc"><div class="mc-icon">◈</div><h3>Craft</h3><p>Composed by hand in small batches — no detail left to chance.</p></div>
+      <div class="mc"><div class="mc-icon">☽</div><h3>Memory</h3><p>Scent is the closest thing to time travel. Each bottle holds a world.</p></div>
+      <div class="mc"><div class="mc-icon">✦</div><h3>Luxury</h3><p>From raw ingredients to finished bottle — every touch speaks of refinement.</p></div>
+    </div>
+  </div>
+  <div class="about-luxury">
+    <div class="al-inner">
+      <span class="eyebrow">Our Identity</span>
+      <h2>Luxury Redefined</h2>
+      <p>For us, luxury is not about excess. It is about the rare, the considered, the unforgettable. A bottle that feels like a sculpture. A scent that evolves for twelve hours. A brand that knows your name before you speak.</p>
+      <button class="btn-gold" onclick="goPage('shop')">Discover the Collection</button>
+    </div>
+  </div>
+</div><!-- /page-about -->
+
+
+<!-- ══════════ PAGE: CONTACT ══════════ -->
+<div id="page-contact" class="page">
+  <div class="page-header">
+    <h1>Get in Touch</h1>
+    <p>We would love to hear from you.</p>
+  </div>
+  <div class="contact-layout">
+    <div class="contact-info">
+      <span class="eyebrow">Find Us</span>
+      <h2 class="contact-h2">Our Details</h2>
+      <div class="ci"><div class="ci-icon">✉</div><div><div class="ci-label">Email</div><div class="ci-val">hello@lumiererose.in</div></div></div>
+      <div class="ci"><div class="ci-icon">☏</div><div><div class="ci-label">Phone</div><div class="ci-val">+91 98765 43210</div></div></div>
+      <div class="ci"><div class="ci-icon">◎</div><div><div class="ci-label">Address</div><div class="ci-val">12, Rose Lane, Nungambakkam<br/>Chennai, Tamil Nadu 600034</div></div></div>
+      <div class="ci"><div class="ci-icon">◷</div><div><div class="ci-label">Hours</div><div class="ci-val">Mon–Sat: 10am–7pm<br/>Sunday: 11am–5pm</div></div></div>
+    </div>
+    <div class="contact-form-card">
+      <h3 class="form-title">Send a Message</h3>
+      <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" id="cName" placeholder="Your name"/></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" id="cEmail" placeholder="your@email.com"/></div>
+      <div class="form-group"><label class="form-label">Subject</label><input class="form-input" id="cSubject" placeholder="How can we help?"/></div>
+      <div class="form-group"><label class="form-label">Message</label><textarea class="form-input" id="cMsg" rows="5" placeholder="Tell us more…"></textarea></div>
+      <button class="btn-gold full" onclick="submitContact()">Send Message</button>
+      <div id="contactOk" class="contact-ok" style="display:none">✿ Message received. We will be in touch within 24 hours.</div>
+    </div>
+  </div>
+</div><!-- /page-contact -->
+
+
+<!-- ══════════ PAGE: LOGIN ══════════ -->
+<div id="page-login" class="page">
+  <div class="auth-wrap">
+    <div class="auth-visual">
+      <img src="https://images.unsplash.com/photo-1563170351-be82bc888aa4?w=600&q=80" alt="Perfume" class="auth-img"/>
+      <div class="auth-overlay-text">
+        <div class="nav-logo" style="font-size:28px">Lumière <span>Rose</span></div>
+        <p>"Wear your story."</p>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-tabs">
+        <button class="atab active" id="tabL" onclick="switchTab('login')">Login</button>
+        <button class="atab" id="tabR" onclick="switchTab('register')">Register</button>
+      </div>
+      <div id="loginPane">
+        <p class="auth-title">Welcome back</p>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="lEmail" type="email" placeholder="your@email.com"/></div>
+        <div class="form-group"><label class="form-label">Password</label>
+          <div class="pw-row"><input class="form-input" id="lPw" type="password" placeholder="••••••••"/><button class="pw-eye" onclick="togglePw('lPw',this)">👁</button></div>
+        </div>
+        <button class="btn-gold full" onclick="doLogin()">Login</button>
+        <p class="auth-switch">Don't have an account? <a onclick="switchTab('register')">Register</a></p>
+      </div>
+      <div id="registerPane" style="display:none">
+        <p class="auth-title">Create Account</p>
+        <div class="form-row2">
+          <div class="form-group"><label class="form-label">First Name</label><input class="form-input" id="rFirst" placeholder="Priya"/></div>
+          <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" id="rLast" placeholder="Sharma"/></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="rEmail" type="email" placeholder="your@email.com"/></div>
+        <div class="form-group"><label class="form-label">Password</label>
+          <div class="pw-row"><input class="form-input" id="rPw" type="password" placeholder="Min 8 characters"/><button class="pw-eye" onclick="togglePw('rPw',this)">👁</button></div>
+        </div>
+        <button class="btn-gold full" onclick="doRegister()">Create Account</button>
+        <p class="auth-switch">Already have an account? <a onclick="switchTab('login')">Login</a></p>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-login -->
+
+
+<!-- ══════════ PAGE: WISHLIST ══════════ -->
+<div id="page-wishlist" class="page">
+  <div class="page-header">
+    <h1>Wishlist</h1>
+    <p>Fragrances you love, saved for later.</p>
+  </div>
+  <div class="sec">
+    <div class="grid4" id="wishGrid"></div>
+    <div id="wishEmpty" class="empty-state">
+      <div class="empty-icon">♡</div>
+      <p>Your wishlist is empty.</p>
+      <button class="btn-gold" onclick="goPage('shop')">Explore Collection</button>
+    </div>
+  </div>
+</div><!-- /page-wishlist -->
+
+
+<!-- ══════════ PAGE: CHECKOUT ══════════ -->
+<div id="page-checkout" class="page">
+  <div class="page-header">
+    <h1>Checkout</h1>
+    <p>Almost there — your fragrances await.</p>
+  </div>
+  <div class="checkout-layout">
+    <div class="co-left">
+      <div class="form-card">
+        <h3 class="form-title">Delivery Details</h3>
+        <div class="form-row2">
+          <div class="form-group"><label class="form-label">First Name</label><input class="form-input" id="fname" placeholder="Priya"/></div>
+          <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" id="lname" placeholder="Sharma"/></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="cemail" type="email" placeholder="your@email.com"/></div>
+        <div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="cphone" placeholder="+91 98765 43210"/></div>
+        <div class="form-group"><label class="form-label">Address</label><input class="form-input" id="caddress" placeholder="Street, City, Pincode"/></div>
+      </div>
+      <div class="form-card" style="margin-top:1.5rem">
+        <h3 class="form-title">Payment Method</h3>
+        <div class="pay-opts">
+          <label class="pay-opt sel" onclick="selPay(this)"><input type="radio" name="pay" checked/> Credit / Debit Card</label>
+          <label class="pay-opt" onclick="selPay(this)"><input type="radio" name="pay"/> Net Banking</label>
+          <label class="pay-opt" onclick="selPay(this)"><input type="radio" name="pay"/> UPI</label>
+          <label class="pay-opt" onclick="selPay(this)"><input type="radio" name="pay"/> Cash on Delivery</label>
+        </div>
+      </div>
+    </div>
+    <div class="order-card">
+      <h3 class="form-title">Order Summary</h3>
+      <div id="orderItems"></div>
+      <div class="order-sep"></div>
+      <div class="order-row"><span>Shipping</span><span class="free-tag">Free</span></div>
+      <div class="order-row order-total"><span>Total</span><span id="orderTotal">₹0</span></div>
+      <button class="btn-gold full" onclick="placeOrder()">Place Order</button>
+      <p class="ship-note">✦ Free delivery on all orders above ₹2,999</p>
+    </div>
+  </div>
+</div><!-- /page-checkout -->
+
+
+<!-- ══════════ PAGE: REVIEWS ══════════ -->
+<div id="page-reviews" class="page">
+  <div class="page-header">
+    <h1>Client Reviews</h1>
+    <p>Words from those who wear our scents.</p>
+  </div>
+  <div id="revSummary" class="rev-summary"></div>
+  <div class="reviews-layout">
+    <div class="rev-form-card">
+      <h3 class="form-title">Leave a Review</h3>
+      <p class="rev-sub">Share your Lumière Rose experience</p>
+      <div class="form-group" style="margin-top:1.25rem">
+        <label class="form-label">Your Name</label>
+        <input class="form-input" id="rvName" placeholder="e.g. Priya S."/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Fragrance</label>
+        <select class="form-input" id="rvProduct">
+          <option value="">Select fragrance…</option>
+          <option>Rose Eternelle</option><option>Oud Soir</option><option>Iris Lumière</option>
+          <option>Nuit de Sable</option><option>Pétale Doré</option><option>Minuit Rose</option>
+          <option>Safran Blanc</option><option>Fleur de Sel</option><option>Vetiver Noir</option><option>Amber Mystique</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Rating</label>
+        <div class="star-picker" id="starPicker">
+          <span class="star" data-v="1">★</span><span class="star" data-v="2">★</span>
+          <span class="star" data-v="3">★</span><span class="star" data-v="4">★</span>
+          <span class="star" data-v="5">★</span>
+        </div>
+        <div class="star-lbl" id="starLbl">Tap to rate</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Your Review</label>
+        <textarea class="form-input" id="rvText" rows="4" placeholder="Tell us how it made you feel…"></textarea>
+      </div>
+      <button class="btn-gold full" onclick="submitReview()">Submit Review</button>
+    </div>
+    <div class="rev-list-wrap">
+      <div class="rev-sort-row">
+        <span id="revCount" class="rev-count"></span>
+        <select class="fselect" id="revSort" onchange="renderReviews()">
+          <option value="newest">Newest First</option>
+          <option value="highest">Highest Rated</option>
+          <option value="lowest">Lowest Rated</option>
+        </select>
+      </div>
+      <div id="revList" class="rev-list"></div>
+    </div>
+  </div>
+</div><!-- /page-reviews -->
+
+<script src="script.js"></script>
+</body>
+</html>
